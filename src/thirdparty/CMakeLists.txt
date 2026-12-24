@@ -30,3 +30,19 @@ target_link_libraries(
 	smacker
 	Threads::Threads # To match the build settings of the main app
 	)
+
+
+add_library(fheroes2_pvp_protocol STATIC
+	fheroes2-pvp-protocol/src/protocol.cpp
+	)
+
+target_include_directories(
+	fheroes2_pvp_protocol
+	PUBLIC
+	$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/fheroes2-pvp-protocol/include>
+	)
+
+target_link_libraries(
+	fheroes2_pvp_protocol
+	Threads::Threads
+	)
